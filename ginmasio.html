@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U-Wellness Center | Tu Gimnasio en San Pedro, Costa Rica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d4aa;
+            --primary-dark: #00b894;
+            --secondary: #1a1a2e;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #0f0f1a;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 15, 26, 0.7), rgba(15, 15, 26, 0.8)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--secondary);
+            padding: 3rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: white;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-header .line {
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .experience-badge h4 {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .experience-badge p {
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .features-list li i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Classes Section */
+        .classes {
+            background: var(--light);
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .class-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .class-card-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .class-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .class-card:hover .class-card-image img {
+            transform: scale(1.1);
+        }
+
+        .class-card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .class-card-content {
+            padding: 1.5rem;
+        }
+
+        .class-card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .class-card-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .class-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .class-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .class-meta i {
+            color: var(--primary);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 212, 170, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        /* Schedule Section */
+        .schedule {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .schedule .section-header h2,
+        .schedule .section-header p {
+            color: white;
+        }
+
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--gradient);
+        }
+
+        .schedule-table {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .schedule-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 1fr 1fr;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .schedule-row:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .schedule-row.header {
+            background: var(--gradient);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .schedule-class {
+            font-weight: 600;
+        }
+
+        .schedule-trainer {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--primary);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-bottom-left-radius: 15px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .pricing-card .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+            line-height: 1;
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--gray);
+        }
+
+        .pricing-features li i {
+            color: var(--primary);
+        }
+
+        .pricing-features li.not-included {
+            color: #ccc;
+            text-decoration: line-through;
+        }
+
+        .pricing-features li.not-included i {
+            color: #ccc;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: white;
+        }
+
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .testimonial-author-info h4 {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author-info .stars {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-nav button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-nav button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--light);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: stretch;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-content p, .info-content a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-content a:hover {
+            color: var(--primary);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary-dark);
+            position: relative;
+            font-size: 1.1rem;
+            padding: 1.2rem 3rem;
+        }
+
+        .cta .btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .classes-grid,
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item.tall,
+            .gallery-item.wide {
+                grid-row: span 1;
+                grid-column: span 1;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--secondary);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .classes-grid,
+            .pricing-grid,
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .schedule-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .schedule-row.header {
+                display: none;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-dumbbell"></i>
+                U-<span>Wellness</span> Center
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#clases">Clases</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#horarios">Horarios</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">🏋️ El Mejor Gimnasio de San Pedro</div>
+            <h1>Transforma Tu Cuerpo en <span>U-Wellness Center</span></h1>
+            <p>El gimnasio líder en San Pedro, Costa Rica. Equipamiento de última generación, entrenadores certificados y una comunidad que te impulsa a dar lo mejor de ti.</p>
+            <div class="hero-buttons">
+                <a href="#precios" class="btn btn-primary">
+                    <i class="fas fa-fire"></i> Comienza Hoy
+                </a>
+                <a href="#clases" class="btn btn-outline">
+                    <i class="fas fa-play"></i> Ver Clases
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>5:00 AM</h3>
+                <p>Apertura Diaria</p>
+            </div>
+            <div class="stat-item">
+                <h3>7</h3>
+                <p>Disciplinas</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Clases Semanales</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Clientes Satisfechos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Sobre Nosotros</h2>
+                <div class="line"></div>
+                <p>Conoce el gimnasio que está revolucionando el fitness en San Pedro, Costa Rica</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static.where-e.com/ef6e5aa47f4a6d5f7c6e7fa5e3b915b9bd4a4385.jpg" alt="Interior U-Wellness Center">
+                    <div class="experience-badge">
+                        <h4>10+</h4>
+                        <p>Años de<br>Experiencia</p>
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <h3>Tu Bienestar es Nuestra Prioridad</h3>
+                    <p>Ubicados en el corazón de San Pedro, a solo 75 metros al este de la Iglesia Católica de Lourdes y contiguos a la cooperativa de taxis Coopetic, U-Wellness Center (U-Gym) es mucho más que un gimnasio: es tu centro de transformación integral.</p>
+                    <p>Contamos con instalaciones amplias, iluminación profesional, barras de alta calidad con excelente agarre y discos de gran tamaño. Nuestro espacio está siempre limpio y listo para que des lo mejor de ti.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Equipamiento profesional de última generación</li>
+                        <li><i class="fas fa-check"></i> Amplios espacios de entrenamiento</li>
+                        <li><i class="fas fa-check"></i> Entrenadores certificados y apasionados</li>
+                        <li><i class="fas fa-check"></i> Ambiente limpio y seguro</li>
+                        <li><i class="fas fa-check"></i> Comunidad motivadora</li>
+                        <li><i class="fas fa-check"></i> Horarios flexibles de lunes a domingo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="classes" id="clases">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Nuestras Clases</h2>
+                <div class="line"></div>
+                <p>Descubre la variedad de disciplinas que tenemos para ti. Desde cardio intenso hasta entrenamiento de fuerza</p>
+            </div>
+            <div class="classes-grid">
+                <div class="class-card reveal">
+                    <div class="class-card-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/bodhitreeyogaresort.com/9fe33740bf98d5a5ef245de0278ce2934814fc36.jpg" alt="Spinning">
+                        <span class="class-card-badge">Alta Intensidad</span>
+                    </div>
+                    <div class="class-card-content">
+                        <h3>Spinning</h3>
+                        <p>Quema calorías con nuestras clases de ciclismo indoor al ritmo de la mejor música. Ideal para mejorar resistencia cardiovascular.</p>
+                        <div class="class-meta">
+                            <span><i class="fas fa-clock"></i> 45 min</span>
+                            <span><i class="fas fa-fire"></i> 500 cal</span>
+                            <span><i class="fas fa-users"></i> 20 plazas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card reveal">
+                    <div class="class-card-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/564727f79c2b2bbbe524493fd07639f01e219642.jpeg" alt="Entrenamiento Funcional">
+                        <span class="class-card-badge">Fuerza</span>
+                    </div>
+                    <div class="class-card-content">
+                        <h3>Entrenamiento Funcional</h3>
+                        <p>Movimientos que imitan la vida diaria para mejorar tu fuerza, equilibrio y flexibilidad. Entrenamiento completo para todo el cuerpo.</p>
+                        <div class="class-meta">
+                            <span><i class="fas fa-clock"></i> 60 min</span>
+                            <span><i class="fas fa-fire"></i> 400 cal</span>
+                            <span><i class="fas fa-users"></i> 15 plazas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card reveal">
+                    <div class="class-card-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.zumba.com/20917b9e2eb761422021a9444399f5128249bcbb.png" alt="Zumba">
+                        <span class="class-card-badge">Diversión</span>
+                    </div>
+                    <div class="class-card-content">
+                        <h3>Zumba</h3>
+                        <p>La fiesta de fitness más divertida. Baila al ritmo de la música latina mientras quemas calorías sin darte cuenta.</p>
+                        <div class="class-meta">
+                            <span><i class="fas fa-clock"></i> 50 min</span>
+                            <span><i class="fas fa-fire"></i> 450 cal</span>
+                            <span><i class="fas fa-users"></i> 25 plazas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card reveal">
+                    <div class="class-card-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.thirdspace.london/ed542a7641cca96a88e1a6fdeac07e9579c32ceb.jpg" alt="Pilates">
+                        <span class="class-card-badge">Bajo Impacto</span>
+                    </div>
+                    <div class="class-card-content">
+                        <h3>Pilates</h3>
+                        <p>Fortalece tu core, mejora tu postura y aumenta tu flexibilidad con nuestro programa de Pilates profesional.</p>
+                        <div class="class-meta">
+                            <span><i class="fas fa-clock"></i> 55 min</span>
+                            <span><i class="fas fa-fire"></i> 250 cal</span>
+                            <span><i class="fas fa-users"></i> 12 plazas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card reveal">
+                    <div class="class-card-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.womensrunning.com/1d308e9773a5ed0ae53e0899fa86fcb995087593.jpg" alt="Running Group">
+                        <span class="class-card-badge">Al Aire Libre</span>
+                    </div>
+                    <div class="class-card-content">
+                        <h3>Grupo de Running</h3>
+                        <p>Únete a nuestra comunidad de corredores. Salidas grupales, entrenamientos guiados y preparación para carreras.</p>
+                        <div class="class-meta">
+                            <span><i class="fas fa-clock"></i> 90 min</span>
+                            <span><i class="fas fa-fire"></i> 600 cal</span>
+                            <span><i class="fas fa-users"></i> Ilimitado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card reveal">
+                    <div class="class-card-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/96bb106f962cd8723147c29231acad023cd50ed1.jpg" alt="Acondicionamiento Físico">
+                        <span class="class-card-badge">Completo</span>
+                    </div>
+                    <div class="class-card-content">
+                        <h3>Acondicionamiento Físico</h3>
+                        <p>Programas personalizados de acondicionamiento físico general para mejorar tu salud, resistencia y composición corporal.</p>
+                        <div class="class-meta">
+                            <span><i class="fas fa-clock"></i> 60 min</span>
+                            <span><i class="fas fa-fire"></i> 350 cal</span>
+                            <span><i class="fas fa-users"></i> Personal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Galería</h2>
+                <div class="line"></div>
+                <p>Conoce nuestras instalaciones de primera clase</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item tall reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static.where-e.com/ef6e5aa47f4a6d5f7c6e7fa5e3b915b9bd4a4385.jpg" alt="Sala Principal U-Wellness">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/bodhitreeyogaresort.com/9fe33740bf98d5a5ef245de0278ce2934814fc36.jpg" alt="Sala de Spinning">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/m8group.co.uk/b4b9d3522eef40aba0dd0783f9e9e8507238359b.png" alt="Zona Cardio">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/564727f79c2b2bbbe524493fd07639f01e219642.jpeg" alt="Zona Funcional">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="gallery-item wide reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/96bb106f962cd8723147c29231acad023cd50ed1.jpg" alt="Vista General">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/bodhitreeyogaresort.com/2a0e2deb0e7ac39d66938e08611bb5806b7ff6c1.jpg" alt="Clase Spinning">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.thirdspace.london/ed542a7641cca96a88e1a6fdeac07e9579c32ceb.jpg" alt="Sala Pilates">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="https://kimi-web-img.moonshot.cn/img/t4.ftcdn.net/668a6516bcf153d31d7740ae7f5894dc3ad3afe0.jpg" alt="Running Group">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule" id="horarios">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Horarios de Clases</h2>
+                <div class="line"></div>
+                <p>Planifica tu semana con nuestra variedad de horarios</p>
+            </div>
+            
+            <div class="schedule-tabs reveal">
+                <button class="tab-btn active" onclick="showSchedule('lunes')">Lunes</button>
+                <button class="tab-btn" onclick="showSchedule('martes')">Martes</button>
+                <button class="tab-btn" onclick="showSchedule('miercoles')">Miércoles</button>
+                <button class="tab-btn" onclick="showSchedule('jueves')">Jueves</button>
+                <button class="tab-btn" onclick="showSchedule('viernes')">Viernes</button>
+                <button class="tab-btn" onclick="showSchedule('sabado')">Sábado</button>
+            </div>
+
+            <div class="schedule-table reveal" id="scheduleTable">
+                <div class="schedule-row header">
+                    <div>Hora</div>
+                    <div>Clase</div>
+                    <div>Instructor</div>
+                    <div>Nivel</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">5:30 AM</div>
+                    <div class="schedule-class">Acondicionamiento Físico</div>
+                    <div class="schedule-trainer">Carlos M.</div>
+                    <div>Todos los niveles</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">7:00 AM</div>
+                    <div class="schedule-class">Spinning</div>
+                    <div class="schedule-trainer">María G.</div>
+                    <div>Intermedio</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">9:00 AM</div>
+                    <div class="schedule-class">Pilates</div>
+                    <div class="schedule-trainer">Ana L.</div>
+                    <div>Todos los niveles</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">5:00 PM</div>
+                    <div class="schedule-class">Entrenamiento Funcional</div>
+                    <div class="schedule-trainer">Luis R.</div>
+                    <div>Avanzado</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">6:30 PM</div>
+                    <div class="schedule-class">Zumba</div>
+                    <div class="schedule-trainer">Dani P.</div>
+                    <div>Todos los niveles</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-time">8:00 PM</div>
+                    <div class="schedule-class">Spinning</div>
+                    <div class="schedule-trainer">Carlos M.</div>
+                    <div>Intermedio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="precios">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Planes y Membresías</h2>
+                <div class="line"></div>
+                <p>Elige el plan que mejor se adapte a tus objetivos y presupuesto</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3>Mensual</h3>
+                    <div class="price">₡35,000<span>/mes</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Acceso ilimitado al gimnasio</li>
+                        <li><i class="fas fa-check"></i> 4 clases grupales al mes</li>
+                        <li><i class="fas fa-check"></i> Casillero incluido</li>
+                        <li><i class="fas fa-check"></i> Acceso a vestidores</li>
+                        <li class="not-included"><i class="fas fa-times"></i> Entrenador personal</li>
+                        <li class="not-included"><i class="fas fa-times"></i> Plan nutricional</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary" style="width: 100%; justify-content: center;">Elegir Plan</a>
+                </div>
+
+                <div class="pricing-card featured reveal">
+                    <div class="pricing-badge">MÁS POPULAR</div>
+                    <h3>Trimestral</h3>
+                    <div class="price">₡90,000<span>/3 meses</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Acceso ilimitado al gimnasio</li>
+                        <li><i class="fas fa-check"></i> Clases grupales ilimitadas</li>
+                        <li><i class="fas fa-check"></i> Casillero premium</li>
+                        <li><i class="fas fa-check"></i> Acceso a vestidores</li>
+                        <li><i class="fas fa-check"></i> 2 sesiones con entrenador</li>
+                        <li class="not-included"><i class="fas fa-times"></i> Plan nutricional</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary" style="width: 100%; justify-content: center;">Elegir Plan</a>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <h3>Anual</h3>
+                    <div class="price">₡300,000<span>/año</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Acceso ilimitado al gimnasio</li>
+                        <li><i class="fas fa-check"></i> Clases grupales ilimitadas</li>
+                        <li><i class="fas fa-check"></i> Casillero premium</li>
+                        <li><i class="fas fa-check"></i> Acceso a vestidores</li>
+                        <li><i class="fas fa-check"></i> Entrenador personal mensual</li>
+                        <li><i class="fas fa-check"></i> Plan nutricional completo</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary" style="width: 100%; justify-content: center;">Elegir Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Lo Que Dicen Nuestros Clientes</h2>
+                <div class="line"></div>
+                <p>Opiniones reales de quienes ya transformaron su vida con nosotros</p>
+            </div>
+            <div class="testimonials-slider reveal">
+                <div class="testimonial-card" id="testimonialCard">
+                    <p class="testimonial-text">Siempre limpio, permiten levantar bastante peso, bastante espacio, buena iluminación. Las barras tienen buen agarre y los discos son grandes. Sin duda el mejor gimnasio de la zona de San Pedro.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Cliente">
+                        <div class="testimonial-author-info">
+                            <h4>Andrés M.</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <button onclick="prevTestimonial()"><i class="fas fa-chevron-left"></i></button>
+                    <button onclick="nextTestimonial()"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="ubicacion">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Encuéntranos</h2>
+                <div class="line"></div>
+                <p>Visítanos en San Pedro, Costa Rica</p>
+            </div>
+            <div class="location-grid">
+                <div class="location-info reveal">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Dirección</h4>
+                            <p>San José Province, San Pedro, Lourdes, 10001, Costa Rica<br>
+                            De la Iglesia Católica de Lourdes 75mts este, contiguo a Coopetic</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Viernes: 5:00 AM - 9:30 PM<br>
+                            Sábados: 8:00 AM - 3:00 PM<br>
+                            Domingos: 9:00 AM - 2:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Teléfono</h4>
+                            <a href="tel:+50622241845">+506 2224-1845</a>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/50622241845" target="_blank">+506 2224-1845</a>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Instagram</h4>
+                            <a href="https://www.instagram.com/u_wellnesscenter/" target="_blank">@u_wellnesscenter</a>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Facebook</h4>
+                            <a href="https://m.facebook.com/gimnasio.ugym" target="_blank">Gimnasio U-Gym</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container reveal">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.98054885!2d-84.0517!3d9.9333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0e38b81a06699%3A0x66e201b0c186cc11!2sU%20Wellness%20Center%20(U%20Gym)!5e0!3m2!1ses!2scr!4v1700000000000!5m2!1ses!2scr" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contacto">
+        <div class="container">
+            <h2>¿Listo para Transformar Tu Vida?</h2>
+            <p>Únete a U-Wellness Center hoy mismo y obtén tu primera semana GRATIS</p>
+            <a href="https://wa.me/50622241845?text=Hola%2C%20me%20interesa%20conocer%20los%20planes%20de%20U-Wellness%20Center" class="btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Escríbenos por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="fas fa-dumbbell"></i>
+                        U-<span>Wellness</span> Center
+                    </a>
+                    <p>Tu centro de transformación integral en San Pedro, Costa Rica. Más de 10 años ayudando a nuestra comunidad a alcanzar sus objetivos de fitness y bienestar.</p>
+                    <div class="social-links">
+                        <a href="https://m.facebook.com/gimnasio.ugym" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/u_wellnesscenter/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/50622241845" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#clases">Clases</a></li>
+                        <li><a href="#precios">Precios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Clases</h4>
+                    <ul>
+                        <li><a href="#clases">Spinning</a></li>
+                        <li><a href="#clases">Zumba</a></li>
+                        <li><a href="#clases">Pilates</a></li>
+                        <li><a href="#clases">Funcional</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="tel:+50622241845">+506 2224-1845</a></li>
+                        <li><a href="#ubicacion">San Pedro, Costa Rica</a></li>
+                        <li><a href="https://wa.me/50622241845" target="_blank">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> U-Wellness Center (U-Gym). Todos los derechos reservados. | San Pedro, Costa Rica</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close"><i class="fas fa-times"></i></button>
+        <img src="" alt="Gallery Image" id="lightboxImg">
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/50622241845?text=Hola%2C%20me%20interesa%20conocer%20los%20planes%20de%20U-Wellness%20Center" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Lightbox
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Schedule Tabs
+        const schedules = {
+            lunes: [
+                { time: '5:30 AM', class: 'Acondicionamiento Físico', trainer: 'Carlos M.', level: 'Todos los niveles' },
+                { time: '7:00 AM', class: 'Spinning', trainer: 'María G.', level: 'Intermedio' },
+                { time: '9:00 AM', class: 'Pilates', trainer: 'Ana L.', level: 'Todos los niveles' },
+                { time: '5:00 PM', class: 'Entrenamiento Funcional', trainer: 'Luis R.', level: 'Avanzado' },
+                { time: '6:30 PM', class: 'Zumba', trainer: 'Dani P.', level: 'Todos los niveles' },
+                { time: '8:00 PM', class: 'Spinning', trainer: 'Carlos M.', level: 'Intermedio' }
+            ],
+            martes: [
+                { time: '6:00 AM', class: 'Running Group', trainer: 'Pedro S.', level: 'Todos los niveles' },
+                { time: '8:00 AM', class: 'Pilates', trainer: 'Ana L.', level: 'Intermedio' },
+                { time: '10:00 AM', class: 'Zumba', trainer: 'Dani P.', level: 'Todos los niveles' },
+                { time: '4:00 PM', class: 'Spinning', trainer: 'María G.', level: 'Avanzado' },
+                { time: '6:00 PM', class: 'Entrenamiento Funcional', trainer: 'Luis R.', level: 'Todos los niveles' },
+                { time: '7:30 PM', class: 'Acondicionamiento Físico', trainer: 'Carlos M.', level: 'Intermedio' }
+            ],
+            miercoles: [
+                { time: '5:30 AM', class: 'Spinning', trainer: 'María G.', level: 'Intermedio' },
+                { time: '7:00 AM', class: 'Acondicionamiento Físico', trainer: 'Carlos M.', level: 'Todos los niveles' },
+                { time: '9:00 AM', class: 'Zumba', trainer: 'Dani P.', level: 'Todos los niveles' },
+                { time: '5:00 PM', class: 'Pilates', trainer: 'Ana L.', level: 'Intermedio' },
+                { time: '6:30 PM', class: 'Entrenamiento Funcional', trainer: 'Luis R.', level: 'Avanzado' },
+                { time: '8:00 PM', class: 'Spinning', trainer: 'María G.', level: 'Intermedio' }
+            ],
+            jueves: [
+                { time: '6:00 AM', class: 'Entrenamiento Funcional', trainer: 'Luis R.', level: 'Avanzado' },
+                { time: '8:00 AM', class: 'Pilates', trainer: 'Ana L.', level: 'Todos los niveles' },
+                { time: '10:00 AM', class: 'Acondicionamiento Físico', trainer: 'Carlos M.', level: 'Intermedio' },
+                { time: '4:00 PM', class: 'Zumba', trainer: 'Dani P.', level: 'Todos los niveles' },
+                { time: '6:00 PM', class: 'Spinning', trainer: 'María G.', level: 'Intermedio' },
+                { time: '7:30 PM', class: 'Running Group', trainer: 'Pedro S.', level: 'Todos los niveles' }
+            ],
+            viernes: [
+                { time: '5:30 AM', class: 'Acondicionamiento Físico', trainer: 'Carlos M.', level: 'Todos los niveles' },
+                { time: '7:00 AM', class: 'Spinning', trainer: 'María G.', level: 'Intermedio' },
+                { time: '9:00 AM', class: 'Entrenamiento Funcional', trainer: 'Luis R.', level: 'Avanzado' },
+                { time: '4:00 PM', class: 'Zumba', trainer: 'Dani P.', level: 'Todos los niveles' },
+                { time: '5:30 PM', class: 'Pilates', trainer: 'Ana L.', level: 'Intermedio' },
+                { time: '7:00 PM', class: 'Spinning', trainer: 'María G.', level: 'Todos los niveles' }
+            ],
+            sabado: [
+                { time: '8:00 AM', class: 'Running Group', trainer: 'Pedro S.', level: 'Todos los niveles' },
+                { time: '9:30 AM', class: 'Zumba', trainer: 'Dani P.', level: 'Todos los niveles' },
+                { time: '11:00 AM', class: 'Entrenamiento Funcional', trainer: 'Luis R.', level: 'Intermedio' }
+            ]
+        };
+
+        function showSchedule(day) {
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update schedule table
+            const table = document.getElementById('scheduleTable');
+            const scheduleData = schedules[day];
+            
+            let html = `
+                <div class="schedule-row header">
+                    <div>Hora</div>
+                    <div>Clase</div>
+                    <div>Instructor</div>
+                    <div>Nivel</div>
+                </div>
+            `;
+            
+            scheduleData.forEach(item => {
+                html += `
+                    <div class="schedule-row">
+                        <div class="schedule-time">${item.time}</div>
+                        <div class="schedule-class">${item.class}</div>
+                        <div class="schedule-trainer">${item.trainer}</div>
+                        <div>${item.level}</div>
+                    </div>
+                `;
+            });
+            
+            table.innerHTML = html;
+        }
+
+        // Testimonials Slider
+        const testimonials = [
+            {
+                text: "Siempre limpio, permiten levantar bastante peso, bastante espacio, buena iluminación. Las barras tienen buen agarre y los discos son grandes. Sin duda el mejor gimnasio de la zona de San Pedro.",
+                author: "Andrés M.",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                text: "Excelente ambiente y muy buena atención. Las clases de spinning son increíbles, los instructores te motivan en cada sesión. El lugar está siempre limpio y ordenado.",
+                author: "María G.",
+                image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                text: "Llevo 2 años entrenando aquí y los resultados han sido fantásticos. El entrenamiento funcional me ha ayudado a mejorar mi resistencia y fuerza considerablemente.",
+                author: "Luis R.",
+                image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            }
+        ];
+
+        let currentTestimonial = 0;
+
+        function updateTestimonial() {
+            const card = document.getElementById('testimonialCard');
+            const t = testimonials[currentTestimonial];
+            
+            card.innerHTML = `
+                <p class="testimonial-text">${t.text}</p>
+                <div class="testimonial-author">
+                    <img src="${t.image}" alt="${t.author}">
+                    <div class="testimonial-author-info">
+                        <h4>${t.author}</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            updateTestimonial();
+        }
+
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            updateTestimonial();
+        }
+
+        // Auto-rotate testimonials
+        setInterval(nextTestimonial, 5000);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
